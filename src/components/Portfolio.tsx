@@ -4,7 +4,6 @@ import {
   ChevronRight,
   ExternalLink,
   Github,
-  ImageIcon,
   Instagram,
   Linkedin,
   Mail,
@@ -239,10 +238,11 @@ export function Portfolio() {
               biggest inspiration is Michael Reeves.
             </p>
             <p>
-              I've led winning teams, have tried contributing to open-source,
-              shipped full-stack apps, and presented at an international
-              conference. Right now, I'm just doing whatever comes to mind to
-              find what I enjoy the most. (it might be everything)
+              I build full-stack products, local AI tools, and data pipelines.
+              I've led a national competition team, contributed to open-source,
+              shipped software for real users, and presented research at an
+              international conference. I like taking uncertain ideas all the
+              way to working systems.
             </p>
           </div>
           <div className="md:col-span-2 space-y-6">
@@ -391,20 +391,27 @@ type Project = {
   link?: string;
   liveUrl?: string;
   image?: string;
+  mark: string;
+  accent: string;
+  status: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    title: "unimates.com",
+    title: "UniMates",
     tag: "Full-Stack",
     year: "2024",
-    short: "Roommate-matching platform built for SBS students.",
+    short: "A two-sided housing and roommate discovery platform for international students.",
     details: [
-      "Designed a privacy-first matching framework.",
-      "Maximized visibility for compatible matches without exposing user data.",
-      "Shipped a full-stack web app used by fellow students.",
+      "Built and deployed authentication, profiles, listings, search, and image storage.",
+      "Designed privacy-aware discovery for students looking for compatible roommates.",
+      "Took the product from an SBS student problem to a live full-stack platform.",
     ],
-    tech: ["TypeScript", "React", "Node.js"],
+    tech: ["TypeScript", "React", "Node.js", "Supabase"],
+    liveUrl: "https://unimates.sbs/",
+    mark: "UM",
+    accent: "from-fuchsia-500/30 via-pink-400/10 to-transparent",
+    status: "Live product",
   },
   {
     title: "Shelfy",
@@ -419,6 +426,72 @@ const PROJECTS: Project[] = [
       "Earned 2nd place nationally at the DataStorm Competition Vietnam.",
     ],
     tech: ["Next.js", "Python", "LLMs", "PostgreSQL"],
+    mark: "SH",
+    accent: "from-blue-500/30 via-cyan-400/10 to-transparent",
+    status: "National finalist",
+  },
+  {
+    title: "RoundNote",
+    tag: "Product · AI",
+    year: "2026",
+    short: "A game-sense journal that turns repeated VALORANT mistakes into focused practice priorities.",
+    details: [
+      "Built round-by-round reviews around map, agent, and player-written mistakes.",
+      "Groups recurring notes into themes such as teamwork, utility use, and positioning.",
+      "Added Google sign-in, private user-scoped data, and protected API operations.",
+    ],
+    tech: ["Next.js", "Cloudflare D1", "Supabase Auth", "TypeScript"],
+    liveUrl: "https://roundnote-game-sense.neat-dell-5284.chatgpt.site",
+    mark: "RN",
+    accent: "from-red-500/30 via-orange-400/10 to-transparent",
+    status: "Live product",
+  },
+  {
+    title: "BraveStep Reddit Pipeline",
+    tag: "Data Engineering",
+    year: "2026",
+    short: "A scheduled, post-only Reddit collection pipeline backed by managed PostgreSQL.",
+    details: [
+      "Integrated Neon PostgreSQL upserts and durable scrape-run tracking.",
+      "Hardened optional data parsing, UUID handling, and Windows execution.",
+      "Configured scheduled GitHub Actions runs with secrets kept outside the repository.",
+    ],
+    tech: ["Python", "PostgreSQL", "Neon", "GitHub Actions"],
+    link: "https://github.com/erikHtoo/BraveStep_Reddit",
+    mark: "BR",
+    accent: "from-orange-500/30 via-amber-400/10 to-transparent",
+    status: "Open source",
+  },
+  {
+    title: "Daily Career Agent",
+    tag: "Local AI · Automation",
+    year: "2026",
+    short: "A local-first desktop agent for managing projects and visually improving their interfaces.",
+    details: [
+      "Built a project picker and a manual Improve/Stop workflow with live activity logs.",
+      "Uses a local vision model to critique screenshots alongside the source code.",
+      "Creates timestamped backups, applies fixes, and captures an after-state for verification.",
+    ],
+    tech: ["Python", "Ollama", "Qwen3-VL", "Chrome"],
+    mark: "CA",
+    accent: "from-emerald-500/30 via-teal-400/10 to-transparent",
+    status: "Local application",
+  },
+  {
+    title: "MacProvider",
+    tag: "Open Source · Infrastructure",
+    year: "2026",
+    short: "Open-source work on macOS inference-provider automation and monthly MLX model snapshots.",
+    details: [
+      "Mapped and extended an oMLX snapshot pipeline for reproducible model metadata.",
+      "Worked across provider-node validation, Apple-silicon compatibility, and benchmarking.",
+      "Contributed to infrastructure designed for repeatable macOS ML inference testing.",
+    ],
+    tech: ["Python", "macOS", "MLX", "AWS EC2 Mac"],
+    link: "https://github.com/erikHtoo/macprovider",
+    mark: "MP",
+    accent: "from-violet-500/30 via-purple-400/10 to-transparent",
+    status: "Open source",
   },
 ];
 
@@ -585,8 +658,7 @@ const ProjectCard = memo(function ProjectCard({
 
   const inner = (
     <>
-      {/* Image placeholder */}
-      <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-gradient-to-br from-muted/40 to-background">
+      <div className={`relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-gradient-to-br ${project.accent} from-muted/40 to-background`}>
         {project.image ? (
           <img
             src={project.image}
@@ -599,11 +671,12 @@ const ProjectCard = memo(function ProjectCard({
             draggable={false}
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center">
-            <div className="flex flex-col items-center gap-3 text-muted-foreground/60">
-              <ImageIcon className="h-10 w-10" />
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em]">
-                landing preview
+          <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${project.accent}`}>
+            <div className="absolute inset-5 rounded-xl border border-white/10" />
+            <div className="relative flex flex-col items-center gap-3">
+              <span className="text-5xl font-black tracking-[-0.08em] text-white/90 md:text-6xl">{project.mark}</span>
+              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
+                {project.status}
               </p>
             </div>
           </div>
@@ -611,30 +684,41 @@ const ProjectCard = memo(function ProjectCard({
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/70 via-transparent to-transparent" />
       </div>
 
-      <div className="flex flex-col gap-3 p-5 md:p-6">
-        <h3 className="text-xl font-semibold tracking-tight md:text-2xl">
-          {project.title}
-        </h3>
+      <div className="flex h-full flex-col gap-4 p-5 md:p-6">
+        <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
+          <span>{String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>
+          <span>{project.year}</span>
+        </div>
+        <div>
+          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-primary">{project.tag}</p>
+          <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{project.title}</h3>
+        </div>
         <p className="text-sm leading-relaxed text-muted-foreground">
           {project.short}
         </p>
-        <div className="mt-2 flex justify-end">
+        <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground/85">
+          {project.details.map((detail) => <li key={detail} className="flex gap-2"><span className="text-primary">+</span><span>{detail}</span></li>)}
+        </ul>
+        <div className="flex flex-wrap gap-2">
+          {project.tech.map((item) => <span key={item} className="rounded-full border border-border px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">{item}</span>)}
+        </div>
+        <div className="mt-auto flex justify-end pt-2">
           <a
-            href={project.liveUrl ?? "#"}
-            target={project.liveUrl ? "_blank" : undefined}
+            href={project.liveUrl ?? project.link ?? "#"}
+            target={project.liveUrl || project.link ? "_blank" : undefined}
             rel="noreferrer"
-            aria-disabled={!project.liveUrl}
+            aria-disabled={!project.liveUrl && !project.link}
             onClick={(e) => {
-              if (!project.liveUrl) e.preventDefault();
+              if (!project.liveUrl && !project.link) e.preventDefault();
             }}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium tracking-wider transition-all ${
-              project.liveUrl
+              project.liveUrl || project.link
                 ? "bg-primary text-primary-foreground hover:glow-primary"
                 : "cursor-not-allowed border border-border text-muted-foreground/60"
             }`}
           >
             <ExternalLink className="h-3.5 w-3.5" />
-            {project.liveUrl ? "Live view" : "Live view soon"}
+            {project.liveUrl ? "View live" : project.link ? "View code" : "Private build"}
           </a>
         </div>
       </div>
