@@ -1,7 +1,5 @@
 import {
   ArrowDown,
-  ChevronLeft,
-  ChevronRight,
   ExternalLink,
   Github,
   Instagram,
@@ -11,7 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { memo, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
 // Open resume PDF in a new tab
 function downloadResumePdf() {
@@ -265,7 +263,7 @@ export function Portfolio() {
 
       {/* Projects */}
       <Section id="projects" label="02 - Projects" title="Selected work.">
-        <ProjectsCarousel />
+        <ProjectsShowcase />
       </Section>
 
       {/* timeline */}
@@ -383,364 +381,189 @@ function InfoBlock({
 
 type Project = {
   title: string;
-  tag: string;
-  year: string;
-  short: string;
+  category: string;
+  summary: string;
   details: string[];
   tech: string[];
-  link?: string;
+  source: string;
   liveUrl?: string;
   image?: string;
-  mark: string;
-  accent: string;
-  status: string;
+  imageAlt?: string;
+  caption?: string;
 };
 
 const PROJECTS: Project[] = [
   {
     title: "UniMates",
-    tag: "Full-Stack",
-    year: "2024",
-    short: "A two-sided housing and roommate discovery platform for international students.",
+    category: "Full-stack · Student housing",
+    summary: "Finding a roommate should be easier than finding a room.",
     details: [
-      "Built and deployed authentication, profiles, listings, search, and image storage.",
-      "Designed privacy-aware discovery for students looking for compatible roommates.",
-      "Took the product from an SBS student problem to a live full-stack platform.",
+      "A roommate and room-listing platform for SBS students, with preference-based discovery and profile creation.",
+      "Connects a React interface to an Express API and Supabase for authentication, listing data, and image uploads.",
     ],
-    tech: ["TypeScript", "React", "Node.js", "Supabase"],
+    tech: ["React", "Express", "Supabase", "Tailwind CSS"],
+    source: "https://github.com/erikHtoo/roomieSBS",
     liveUrl: "https://unimates.sbs/",
-    mark: "UM",
-    accent: "from-fuchsia-500/30 via-pink-400/10 to-transparent",
-    status: "Live product",
+    image: "/projects/unimates.jpg",
+    imageAlt: "UniMates live roommate discovery page with profile search and filters",
+    caption: "Live website · Roommate discovery",
   },
   {
-    title: "Shelfy",
-    tag: "AI · E-Commerce",
-    year: "2024",
-    short:
-      "AI-powered e-commerce platform. Vietnam National 2nd Place - DataStorm.",
+    title: "Argus",
+    category: "Desktop · Local-first",
+    summary: "A clearer picture of where your day went.",
     details: [
-      "Led a team of 5 from ideation to full product.",
-      "Aggregated reviews across platforms to generate unbiased product summaries.",
-      "Integrated data analysis tools for inventory planning and pricing.",
-      "Earned 2nd place nationally at the DataStorm Competition Vietnam.",
+      "A Windows activity journal that groups foreground app activity into meaningful sessions instead of a stream of app switches.",
+      "Explore daily timelines and session details, with an encrypted local SQLite store, exclusions, and retention controls.",
     ],
-    tech: ["Next.js", "Python", "LLMs", "PostgreSQL"],
-    mark: "SH",
-    accent: "from-blue-500/30 via-cyan-400/10 to-transparent",
-    status: "National finalist",
-  },
-  {
-    title: "RoundNote",
-    tag: "Product · AI",
-    year: "2026",
-    short: "A game-sense journal that turns repeated VALORANT mistakes into focused practice priorities.",
-    details: [
-      "Built round-by-round reviews around map, agent, and player-written mistakes.",
-      "Groups recurring notes into themes such as teamwork, utility use, and positioning.",
-      "Added Google sign-in, private user-scoped data, and protected API operations.",
-    ],
-    tech: ["Next.js", "Cloudflare D1", "Supabase Auth", "TypeScript"],
-    liveUrl: "https://roundnote-game-sense.neat-dell-5284.chatgpt.site",
-    mark: "RN",
-    accent: "from-red-500/30 via-orange-400/10 to-transparent",
-    status: "Live product",
+    tech: ["Electron", "React", "SQLite", "PowerShell"],
+    source: "https://github.com/erikHtoo/Argus",
+    image: "/projects/argus.jpg",
+    imageAlt: "Argus browser preview showing a daily activity timeline and expanded session details using sample data",
+    caption: "Actual browser preview · Sample data, not personal activity",
   },
   {
     title: "BraveStep Reddit Pipeline",
-    tag: "Data Engineering",
-    year: "2026",
-    short: "A scheduled, post-only Reddit collection pipeline backed by managed PostgreSQL.",
+    category: "Data engineering · Automation",
+    summary: "A repeatable collection pipeline, from Reddit posts to PostgreSQL.",
     details: [
-      "Integrated Neon PostgreSQL upserts and durable scrape-run tracking.",
-      "Hardened optional data parsing, UUID handling, and Windows execution.",
-      "Configured scheduled GitHub Actions runs with secrets kept outside the repository.",
+      "Upserts posts by Reddit ID into Neon PostgreSQL while retaining CSV and SQLite outputs.",
+      "A GitHub Actions workflow schedules collection every six hours; reruns update existing records instead of duplicating them.",
     ],
     tech: ["Python", "PostgreSQL", "Neon", "GitHub Actions"],
-    link: "https://github.com/erikHtoo/BraveStep_Reddit",
-    mark: "BR",
-    accent: "from-orange-500/30 via-amber-400/10 to-transparent",
-    status: "Open source",
+    source: "https://github.com/erikHtoo/BraveStep_Reddit",
   },
   {
-    title: "Daily Career Agent",
-    tag: "Local AI · Automation",
-    year: "2026",
-    short: "A local-first desktop agent for managing projects and visually improving their interfaces.",
+    title: "RoundNote",
+    category: "Web app · Gaming",
+    summary: "Turn recurring VALORANT mistakes into something you can review.",
     details: [
-      "Built a project picker and a manual Improve/Stop workflow with live activity logs.",
-      "Uses a local vision model to critique screenshots alongside the source code.",
-      "Creates timestamped backups, applies fixes, and captures an after-state for verification.",
+      "Log mistakes by map, agent, category, and date, then filter and review recurring categories.",
+      "A TypeScript interface with API routes and Cloudflare D1 persistence. Public source is available; the hosted demo requires sign-in.",
     ],
-    tech: ["Python", "Ollama", "Qwen3-VL", "Chrome"],
-    mark: "CA",
-    accent: "from-emerald-500/30 via-teal-400/10 to-transparent",
-    status: "Local application",
-  },
-  {
-    title: "MacProvider",
-    tag: "Open Source · Infrastructure",
-    year: "2026",
-    short: "Open-source work on macOS inference-provider automation and monthly MLX model snapshots.",
-    details: [
-      "Mapped and extended an oMLX snapshot pipeline for reproducible model metadata.",
-      "Worked across provider-node validation, Apple-silicon compatibility, and benchmarking.",
-      "Contributed to infrastructure designed for repeatable macOS ML inference testing.",
-    ],
-    tech: ["Python", "macOS", "MLX", "AWS EC2 Mac"],
-    link: "https://github.com/erikHtoo/macprovider",
-    mark: "MP",
-    accent: "from-violet-500/30 via-purple-400/10 to-transparent",
-    status: "Open source",
+    tech: ["TypeScript", "React", "Cloudflare D1", "Drizzle"],
+    source: "https://github.com/erikHtoo/roundnotes",
   },
 ];
 
-function ProjectsCarousel() {
-  const scrollerRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
-  const [maxIndex, setMaxIndex] = useState(PROJECTS.length - 1);
+function ProjectLinks({ project }: { project: Project }) {
+  return (
+    <div className="mt-auto flex flex-wrap items-center gap-5 pt-6">
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          aria-label={`Visit ${project.title} live website (opens in a new tab)`}
+        >
+          Visit website <ExternalLink className="h-4 w-4" aria-hidden="true" />
+        </a>
+      )}
+      <a
+        href={project.source}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 py-2 text-sm text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        aria-label={`View ${project.title} source on GitHub (opens in a new tab)`}
+      >
+        <Github className="h-4 w-4" aria-hidden="true" /> View source
+        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+      </a>
+    </div>
+  );
+}
 
-  const scrollToIndex = (i: number) => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const clamped = Math.max(0, Math.min(PROJECTS.length - 1, i));
-    const card = el.children[clamped] as HTMLElement | undefined;
-    if (!card) return;
-    el.scrollTo({ left: card.offsetLeft - 24, behavior: "smooth" });
-    setIndex(clamped);
-  };
+function ProjectStack({ tech }: { tech: string[] }) {
+  return (
+    <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
+      {tech.map((item) => (
+        <li key={item} className="rounded-md border border-border bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground">
+          {item}
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-  useEffect(() => {
-    const el = scrollerRef.current;
-    if (!el) return;
-    const recalc = () => {
-      let m = PROJECTS.length - 1;
-      Array.from(el.children).forEach((c, i) => {
-        const ch = c as HTMLElement;
-        if (
-          ch.offsetLeft + ch.offsetWidth <=
-          el.scrollLeft + el.clientWidth + 4
-        )
-          m = Math.min(m, i);
-      });
-      // compute the last index that is still scroll-reachable as leftmost
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      let last = 0;
-      Array.from(el.children).forEach((c, i) => {
-        const ch = c as HTMLElement;
-        if (ch.offsetLeft - 24 <= maxScroll + 4) last = i;
-      });
-      setMaxIndex(last);
-    };
-    let ticking = false;
-    const onScroll = () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const left = el.scrollLeft;
-        let closest = 0;
-        let min = Infinity;
-        Array.from(el.children).forEach((c, i) => {
-          const ch = c as HTMLElement;
-          const d = Math.abs(ch.offsetLeft - 24 - left);
-          if (d < min) {
-            min = d;
-            closest = i;
-          }
-        });
-        setIndex((prev) => (prev === closest ? prev : closest));
-        ticking = false;
-      });
-    };
-
-    // Drag to scroll
-    let isDown = false;
-    let startX = 0;
-    let startScroll = 0;
-    const onDown = (e: PointerEvent) => {
-      isDown = true;
-      startX = e.clientX;
-      startScroll = el.scrollLeft;
-      el.setPointerCapture(e.pointerId);
-      el.style.cursor = "grabbing";
-    };
-    const onMove = (e: PointerEvent) => {
-      if (!isDown) return;
-      el.scrollLeft = startScroll - (e.clientX - startX);
-    };
-    const onUp = (e: PointerEvent) => {
-      isDown = false;
-      el.releasePointerCapture(e.pointerId);
-      el.style.cursor = "";
-    };
-
-    recalc();
-    el.addEventListener("scroll", onScroll, { passive: true });
-
-    el.addEventListener("pointerdown", onDown);
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerup", onUp);
-    el.addEventListener("pointercancel", onUp);
-    window.addEventListener("resize", recalc);
-    return () => {
-      el.removeEventListener("scroll", onScroll);
-
-      el.removeEventListener("pointerdown", onDown);
-      el.removeEventListener("pointermove", onMove);
-      el.removeEventListener("pointerup", onUp);
-      el.removeEventListener("pointercancel", onUp);
-      window.removeEventListener("resize", recalc);
-    };
-  }, []);
+function ProjectsShowcase() {
+  const featured = PROJECTS.filter((project) => project.image);
+  const more = PROJECTS.filter((project) => !project.image);
 
   return (
-    <div className="relative">
-      <div
-        ref={scrollerRef}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-6 cursor-grab select-none [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      >
-        {PROJECTS.map((p, i) => (
-          <ProjectCard key={p.title} project={p} index={i} />
+    <div>
+      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
+        From student housing to local-first software — a few things I've built,
+        with real interfaces and source you can explore.
+      </p>
+
+      <div className="space-y-8">
+        {featured.map((project, index) => (
+          <article key={project.title} aria-labelledby={`project-${index}`} className="overflow-hidden rounded-2xl border border-border bg-card/60">
+            <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-8">
+              <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
+                0{index + 1} / Featured project
+              </span>
+              <span className="flex items-center gap-2 text-xs text-primary">
+                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
+                {project.liveUrl ? "Live website" : "Public source"}
+              </span>
+            </div>
+            <figure className="border-b border-border">
+              <a href={project.image} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${project.title} screenshot`} className="group block bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary">
+                <img
+                  src={project.image}
+                  alt={project.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  width={1280}
+                  height={720}
+                  className="aspect-video w-full object-contain transition-opacity group-hover:opacity-95"
+                />
+              </a>
+              <figcaption className="bg-background/40 px-5 py-3 text-xs text-muted-foreground sm:px-8">
+                {project.caption}
+                <span className="ml-2 text-muted-foreground/80">· Click to enlarge</span>
+              </figcaption>
+            </figure>
+            <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
+              <div className="flex flex-col">
+                <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-primary">{project.category}</p>
+                <h3 id={`project-${index}`} className="text-3xl font-semibold tracking-tight sm:text-4xl">{project.title}</h3>
+                <p className="mt-4 text-lg leading-relaxed text-foreground/90">{project.summary}</p>
+                <ProjectLinks project={project} />
+              </div>
+              <div className="space-y-5">
+                {project.details.map((detail) => <p key={detail} className="text-sm leading-relaxed text-muted-foreground">{detail}</p>)}
+                <ProjectStack tech={project.tech} />
+              </div>
+            </div>
+          </article>
         ))}
       </div>
 
-      {/* Side arrows (desktop) */}
-      <button
-        onClick={() => scrollToIndex(index - 2)}
-        disabled={index === 0}
-        aria-label="Previous projects"
-        className="absolute -left-4 top-1/2 hidden -translate-y-1/2 items-center justify-center md:flex h-12 w-12 rounded-full glass border border-border transition-opacity disabled:opacity-20 hover:border-primary/50"
-      >
-        <ChevronLeft className="h-5 w-5" />
-      </button>
-      <button
-        onClick={() => scrollToIndex(index + 2)}
-        disabled={index >= maxIndex}
-        aria-label="Next projects"
-        className="absolute -right-4 top-1/2 hidden -translate-y-1/2 items-center justify-center md:flex h-12 w-12 rounded-full glass border border-border transition-opacity disabled:opacity-20 hover:border-primary/50"
-      >
-        <ChevronRight className="h-5 w-5" />
-      </button>
-
-      {/* Dots */}
-      <div className="mt-4 flex items-center justify-center gap-2">
-        {PROJECTS.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => scrollToIndex(i)}
-            aria-label={`Go to project ${i + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 ${
-              i === index
-                ? "w-8 bg-primary"
-                : "w-1.5 bg-muted-foreground/40 hover:bg-muted-foreground"
-            }`}
-          />
+      <div className="mb-6 mt-14 flex items-center gap-4">
+        <h3 className="text-lg font-medium">More engineering work</h3>
+        <span className="h-px flex-1 bg-border" aria-hidden="true" />
+      </div>
+      <div className="grid gap-6 md:grid-cols-2">
+        {more.map((project, index) => (
+          <article key={project.title} className="flex flex-col rounded-2xl border border-border bg-card/40 p-6">
+            <p className="mb-5 font-mono text-xs text-muted-foreground">0{index + featured.length + 1} / SOURCE AVAILABLE</p>
+            <p className="mb-2 text-xs uppercase tracking-wider text-primary">{project.category}</p>
+            <h4 className="text-xl font-semibold tracking-tight">{project.title}</h4>
+            <p className="mb-5 mt-3 text-sm leading-relaxed text-foreground/90">{project.summary}</p>
+            <div className="mb-6 space-y-3">
+              {project.details.map((detail) => <p key={detail} className="text-sm leading-relaxed text-muted-foreground">{detail}</p>)}
+            </div>
+            <ProjectStack tech={project.tech} />
+            <ProjectLinks project={project} />
+          </article>
         ))}
       </div>
     </div>
   );
 }
-
-const ProjectCard = memo(function ProjectCard({
-  project,
-  index,
-}: {
-  project: Project;
-  index: number;
-}) {
-  const prefersReduced =
-    typeof window !== "undefined" &&
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  const cardClass =
-    "group relative flex w-[78vw] max-w-[440px] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border border-border bg-card/40 transition-all duration-500 hover:border-primary/40 sm:w-[60vw] md:w-[44vw] lg:w-[34vw]";
-
-  const inner = (
-    <>
-      <div className={`relative aspect-[16/9] w-full overflow-hidden border-b border-border bg-gradient-to-br ${project.accent} from-muted/40 to-background`}>
-        {project.image ? (
-          <img
-            src={project.image}
-            alt={project.title}
-            loading="lazy"
-            decoding="async"
-            width="1600"
-            height="900"
-            className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-            draggable={false}
-          />
-        ) : (
-          <div className={`flex h-full w-full items-center justify-center bg-gradient-to-br ${project.accent}`}>
-            <div className="absolute inset-5 rounded-xl border border-white/10" />
-            <div className="relative flex flex-col items-center gap-3">
-              <span className="text-5xl font-black tracking-[-0.08em] text-white/90 md:text-6xl">{project.mark}</span>
-              <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-white/50">
-                {project.status}
-              </p>
-            </div>
-          </div>
-        )}
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-card/70 via-transparent to-transparent" />
-      </div>
-
-      <div className="flex h-full flex-col gap-4 p-5 md:p-6">
-        <div className="flex items-center justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-          <span>{String(index + 1).padStart(2, "0")} / {String(PROJECTS.length).padStart(2, "0")}</span>
-          <span>{project.year}</span>
-        </div>
-        <div>
-          <p className="mb-2 font-mono text-[10px] uppercase tracking-[0.22em] text-primary">{project.tag}</p>
-          <h3 className="text-xl font-semibold tracking-tight md:text-2xl">{project.title}</h3>
-        </div>
-        <p className="text-sm leading-relaxed text-muted-foreground">
-          {project.short}
-        </p>
-        <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground/85">
-          {project.details.map((detail) => <li key={detail} className="flex gap-2"><span className="text-primary">+</span><span>{detail}</span></li>)}
-        </ul>
-        <div className="flex flex-wrap gap-2">
-          {project.tech.map((item) => <span key={item} className="rounded-full border border-border px-2.5 py-1 font-mono text-[9px] uppercase tracking-wider text-muted-foreground">{item}</span>)}
-        </div>
-        <div className="mt-auto flex justify-end pt-2">
-          <a
-            href={project.liveUrl ?? project.link ?? "#"}
-            target={project.liveUrl || project.link ? "_blank" : undefined}
-            rel="noreferrer"
-            aria-disabled={!project.liveUrl && !project.link}
-            onClick={(e) => {
-              if (!project.liveUrl && !project.link) e.preventDefault();
-            }}
-            className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-medium tracking-wider transition-all ${
-              project.liveUrl || project.link
-                ? "bg-primary text-primary-foreground hover:glow-primary"
-                : "cursor-not-allowed border border-border text-muted-foreground/60"
-            }`}
-          >
-            <ExternalLink className="h-3.5 w-3.5" />
-            {project.liveUrl ? "View live" : project.link ? "View code" : "Private build"}
-          </a>
-        </div>
-      </div>
-    </>
-  );
-
-  if (prefersReduced) {
-    return <article className={cardClass}>{inner}</article>;
-  }
-
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5, delay: index * 0.08 }}
-      className={cardClass}
-    >
-      {inner}
-    </motion.article>
-  );
-});
 
 const TIMELINE = [
   {
