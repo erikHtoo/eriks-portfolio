@@ -1,5 +1,15 @@
 # Project evidence audit
 
+## Current revision: compact grid
+
+Supersedes the display decisions below. User requested Malibu, Shelfy, and RoomieSBS as the three main projects. Other verified work is retained in a collapsed list. Cards open accessible Radix dialogs with screenshots and details. No carousel or autoplay.
+
+- Malibu: user-supplied screenshot copied unchanged to `public/projects/malibu.png`. Public issue https://github.com/Augustas11/macprovider/issues/1341 confirms the assigned E2E acceptance task. Clearly labeled open-source contribution, not sole product authorship. The screenshot shows unavailable reward telemetry, not a successful financial outcome.
+- Shelfy: source located at `C:/selfProjects/datastorm/shelfy`. Inspected Expo/React Native dependencies and Supabase-backed product queries. Launched the existing app on localhost, without changing its source. `public/projects/shelfy.jpg` captures the actual account screen at mobile size. Its Team Ascended identity is hardcoded sample content, not a private logged-in profile. Product/favourite queries failed during capture; the UI error is preserved and the caption discloses it. No fabricated products or generated mockup. Private/local source is now accepted as evidence based on the user's clarification.
+- RoomieSBS: the existing UniMates live screenshot and public source are reused; renamed to the user's preferred project name, with the UniMates relationship explained in details.
+
+Design references: [Max Milkin / Lapa Ninja](https://www.lapa.ninja/post/max-milkin-2/) for dark minimal visual direction, [Justin Lerner / One Page Love](https://onepagelove.com/justin-lerner) for compact project grouping. Adapted into a restrained three-column grid rather than copying either site. Prior grid audit follows for historical context only.
+
 Checked on 2026-09-10. This is an evidence-based selection, not a claim that omitted projects do not exist.
 
 ## Display order

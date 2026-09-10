@@ -1,5 +1,7 @@
 import {
   ArrowDown,
+  ArrowUpRight,
+  X,
   ExternalLink,
   Github,
   Instagram,
@@ -10,6 +12,7 @@ import {
 } from "lucide-react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useEffect, useState } from "react";
+import * as Dialog from "@radix-ui/react-dialog";
 
 // Open resume PDF in a new tab
 function downloadResumePdf() {
@@ -331,20 +334,20 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="relative px-6 py-32 md:px-20 lg:px-32">
+    <section id={id} className={`relative px-6 md:px-20 lg:px-32 ${id === "projects" ? "py-16 md:py-20" : "py-32"}`}>
       <div className="mx-auto max-w-5xl">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7 }}
-          className="mb-14"
+          className={id === "projects" ? "mb-5" : "mb-14"}
         >
           <p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-primary">
             {label}
           </p>
           {title && (
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
+            <h2 className={id === "projects" ? "text-3xl font-semibold tracking-tight sm:text-4xl" : "text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl"}>
               {title}
             </h2>
           )}
@@ -385,182 +388,133 @@ type Project = {
   summary: string;
   details: string[];
   tech: string[];
-  source: string;
+  source?: string;
+  sourceLabel?: string;
   liveUrl?: string;
   image?: string;
-  imageAlt?: string;
   caption?: string;
 };
 
 const PROJECTS: Project[] = [
   {
-    title: "UniMates",
-    category: "Full-stack · Student housing",
-    summary: "Finding a roommate should be easier than finding a room.",
+    title: "Malibu",
+    category: "Open-source contribution",
+    summary: "Making Apple Silicon inference easier to run and trust.",
     details: [
-      "A roommate and room-listing platform for SBS students, with preference-based discovery and profile creation.",
-      "Connects a React interface to an Express API and Supabase for authentication, listing data, and image uploads.",
+      "Contributed to provider validation and end-to-end acceptance testing for the Macprovider / Malibu ecosystem.",
+      "Investigated provider status, model readiness, and recovery flows. The linked issue documents the Malibu.app acceptance work; this is contribution work, not sole authorship of the product.",
     ],
-    tech: ["React", "Express", "Supabase", "Tailwind CSS"],
+    tech: ["macOS", "MLX", "E2E testing"],
+    source: "https://github.com/Augustas11/macprovider/issues/1341",
+    sourceLabel: "View contribution",
+    image: "/projects/malibu.png",
+    caption: "User-provided Malibu.app capture · Reward-status unavailable state",
+  },
+  {
+    title: "Shelfy",
+    category: "Product · Shopping",
+    summary: "Discover products, compare options, and explore shopping insights.",
+    details: [
+      "A shopping app with product discovery, search, comparison, and insights screens.",
+      "Built with Expo and React Native, with Supabase-backed product queries. The account-screen capture uses the app's built-in sample profile. Product and favourite queries were unavailable during capture; the project is not publicly hosted.",
+    ],
+    tech: ["React Native", "Expo", "Supabase"],
+    image: "/projects/shelfy.jpg",
+    caption: "Local account screen · Built-in sample profile · Product data unavailable",
+  },
+  {
+    title: "RoomieSBS",
+    category: "Full-stack · Student housing",
+    summary: "Find your people. Find a place. Built for SBS students.",
+    details: [
+      "RoomieSBS, live as UniMates, helps students discover roommates and rooms, create profiles, and upload listings.",
+      "A React frontend connects to an Express API and Supabase for authentication, listing data, and image uploads.",
+    ],
+    tech: ["React", "Express", "Supabase"],
     source: "https://github.com/erikHtoo/roomieSBS",
     liveUrl: "https://unimates.sbs/",
     image: "/projects/unimates.jpg",
-    imageAlt: "UniMates live roommate discovery page with profile search and filters",
-    caption: "Live website · Roommate discovery",
-  },
-  {
-    title: "Argus",
-    category: "Desktop · Local-first",
-    summary: "A clearer picture of where your day went.",
-    details: [
-      "A Windows activity journal that groups foreground app activity into meaningful sessions instead of a stream of app switches.",
-      "Explore daily timelines and session details, with an encrypted local SQLite store, exclusions, and retention controls.",
-    ],
-    tech: ["Electron", "React", "SQLite", "PowerShell"],
-    source: "https://github.com/erikHtoo/Argus",
-    image: "/projects/argus.jpg",
-    imageAlt: "Argus browser preview showing a daily activity timeline and expanded session details using sample data",
-    caption: "Actual browser preview · Sample data, not personal activity",
-  },
-  {
-    title: "BraveStep Reddit Pipeline",
-    category: "Data engineering · Automation",
-    summary: "A repeatable collection pipeline, from Reddit posts to PostgreSQL.",
-    details: [
-      "Upserts posts by Reddit ID into Neon PostgreSQL while retaining CSV and SQLite outputs.",
-      "A GitHub Actions workflow schedules collection every six hours; reruns update existing records instead of duplicating them.",
-    ],
-    tech: ["Python", "PostgreSQL", "Neon", "GitHub Actions"],
-    source: "https://github.com/erikHtoo/BraveStep_Reddit",
-  },
-  {
-    title: "RoundNote",
-    category: "Web app · Gaming",
-    summary: "Turn recurring VALORANT mistakes into something you can review.",
-    details: [
-      "Log mistakes by map, agent, category, and date, then filter and review recurring categories.",
-      "A TypeScript interface with API routes and Cloudflare D1 persistence. Public source is available; the hosted demo requires sign-in.",
-    ],
-    tech: ["TypeScript", "React", "Cloudflare D1", "Drizzle"],
-    source: "https://github.com/erikHtoo/roundnotes",
+    caption: "Live UniMates website · Roommate discovery",
   },
 ];
 
-function ProjectLinks({ project }: { project: Project }) {
-  return (
-    <div className="mt-auto flex flex-wrap items-center gap-5 pt-6">
-      {project.liveUrl && (
-        <a
-          href={project.liveUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-          aria-label={`Visit ${project.title} live website (opens in a new tab)`}
-        >
-          Visit website <ExternalLink className="h-4 w-4" aria-hidden="true" />
-        </a>
-      )}
-      <a
-        href={project.source}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center gap-2 py-2 text-sm text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-        aria-label={`View ${project.title} source on GitHub (opens in a new tab)`}
-      >
-        <Github className="h-4 w-4" aria-hidden="true" /> View source
-        <ExternalLink className="h-3 w-3" aria-hidden="true" />
-      </a>
-    </div>
-  );
-}
+const OTHER_PROJECTS = [
+  { title: "Argus", category: "Local-first activity journal", source: "https://github.com/erikHtoo/Argus" },
+  { title: "BraveStep", category: "Reddit → PostgreSQL pipeline", source: "https://github.com/erikHtoo/BraveStep_Reddit" },
+  { title: "RoundNote", category: "VALORANT review journal", source: "https://github.com/erikHtoo/roundnotes" },
+];
 
-function ProjectStack({ tech }: { tech: string[] }) {
+function ProjectDetails({ project, children }: { project: Project; children: React.ReactNode }) {
   return (
-    <ul aria-label="Technology stack" className="flex flex-wrap gap-2">
-      {tech.map((item) => (
-        <li key={item} className="rounded-md border border-border bg-secondary/40 px-2.5 py-1 text-xs text-muted-foreground">
-          {item}
-        </li>
-      ))}
-    </ul>
+    <Dialog.Root>
+      <Dialog.Trigger asChild>{children}</Dialog.Trigger>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm" />
+        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 max-h-[90dvh] w-[calc(100%-2rem)] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-xl border border-border bg-background p-5 shadow-2xl sm:p-8">
+          <div className="mb-5 pr-10">
+            <p className="mb-2 text-xs uppercase tracking-wider text-primary">{project.category}</p>
+            <Dialog.Title className="text-3xl font-semibold tracking-tight">{project.title}</Dialog.Title>
+            <Dialog.Description className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.summary}</Dialog.Description>
+          </div>
+          <figure className="mb-6">
+            <img src={project.image} alt={project.caption} className="max-h-[45dvh] w-full rounded-lg bg-secondary/30 object-contain" />
+            <figcaption className="mt-2 text-xs leading-relaxed text-muted-foreground">{project.caption}</figcaption>
+          </figure>
+          <div className="space-y-3 text-sm leading-relaxed text-muted-foreground">
+            {project.details.map(detail => <p key={detail}>{detail}</p>)}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-5 text-sm">
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-primary hover:underline">Visit website <ExternalLink className="h-4 w-4" aria-hidden="true" /></a>}
+            {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-primary"><Github className="h-4 w-4" aria-hidden="true" />{project.sourceLabel ?? "View source"}</a>}
+            {!project.source && <span className="text-muted-foreground">Local project · Source not published</span>}
+          </div>
+          <Dialog.Close aria-label="Close project details" className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-border hover:bg-secondary focus-visible:outline-2 focus-visible:outline-primary"><X className="h-5 w-5" aria-hidden="true" /></Dialog.Close>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   );
 }
 
 function ProjectsShowcase() {
-  const featured = PROJECTS.filter((project) => project.image);
-  const more = PROJECTS.filter((project) => !project.image);
-
   return (
     <div>
-      <p className="-mt-6 mb-10 max-w-2xl text-base leading-relaxed text-muted-foreground">
-        From student housing to local-first software — a few things I've built,
-        with real interfaces and source you can explore.
+      <p className="mb-7 max-w-xl text-sm leading-relaxed text-muted-foreground">
+        Three projects I care about. Real interfaces, and the work behind them.
       </p>
-
-      <div className="space-y-8">
-        {featured.map((project, index) => (
-          <article key={project.title} aria-labelledby={`project-${index}`} className="overflow-hidden rounded-2xl border border-border bg-card/60">
-            <div className="flex items-center justify-between gap-4 border-b border-border px-5 py-4 sm:px-8">
-              <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                0{index + 1} / Featured project
-              </span>
-              <span className="flex items-center gap-2 text-xs text-primary">
-                <span className="h-1.5 w-1.5 rounded-full bg-primary" aria-hidden="true" />
-                {project.liveUrl ? "Live website" : "Public source"}
-              </span>
-            </div>
-            <figure className="border-b border-border">
-              <a href={project.image} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size ${project.title} screenshot`} className="group block bg-muted focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-primary">
-                <img
-                  src={project.image}
-                  alt={project.imageAlt}
-                  loading="lazy"
-                  decoding="async"
-                  width={1280}
-                  height={720}
-                  className="aspect-video w-full object-contain transition-opacity group-hover:opacity-95"
-                />
-              </a>
-              <figcaption className="bg-background/40 px-5 py-3 text-xs text-muted-foreground sm:px-8">
-                {project.caption}
-                <span className="ml-2 text-muted-foreground/80">· Click to enlarge</span>
-              </figcaption>
-            </figure>
-            <div className="grid gap-6 p-5 sm:p-8 md:grid-cols-[0.9fr_1.1fr] md:gap-10">
-              <div className="flex flex-col">
-                <p className="mb-3 text-xs font-medium uppercase tracking-[0.14em] text-primary">{project.category}</p>
-                <h3 id={`project-${index}`} className="text-3xl font-semibold tracking-tight sm:text-4xl">{project.title}</h3>
-                <p className="mt-4 text-lg leading-relaxed text-foreground/90">{project.summary}</p>
-                <ProjectLinks project={project} />
-              </div>
-              <div className="space-y-5">
-                {project.details.map((detail) => <p key={detail} className="text-sm leading-relaxed text-muted-foreground">{detail}</p>)}
-                <ProjectStack tech={project.tech} />
-              </div>
-            </div>
+      <div className="grid gap-x-6 gap-y-9 sm:grid-cols-3">
+        {PROJECTS.map((project, index) => (
+          <article key={project.title} className="group min-w-0">
+            <ProjectDetails project={project}>
+              <button type="button" aria-label={`Explore ${project.title}`} className="grid w-full cursor-pointer grid-cols-[104px_minmax(0,1fr)] items-start gap-4 text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary sm:block">
+                <div className="relative flex aspect-[3/4] items-center justify-center overflow-hidden rounded-lg border border-border bg-[#17232b] p-2 transition-colors group-hover:border-primary/40 sm:aspect-[4/3] sm:p-4">
+                  <img src={project.image} alt={project.caption} loading="lazy" decoding="async" className="h-full w-full object-contain drop-shadow-lg transition-transform duration-300 motion-safe:group-hover:scale-[1.025]" />
+                  <span className="absolute bottom-2 right-2 rounded-full bg-background/85 p-2 text-foreground" aria-hidden="true"><ArrowUpRight className="h-4 w-4" /></span>
+                </div>
+                <div>
+                <div className="flex items-baseline justify-between gap-3 sm:mt-4">
+                  <h3 className="text-xl font-medium tracking-tight transition-colors group-hover:text-primary">{project.title}</h3>
+                  <span className="font-mono text-[10px] text-muted-foreground">0{index + 1}</span>
+                </div>
+                <p className="mt-1 text-[11px] text-primary">{project.category}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{project.summary}</p>
+                </div>
+              </button>
+            </ProjectDetails>
+            <p className="mt-4 text-[11px] leading-relaxed text-muted-foreground/80">{project.tech.join(" / ")}</p>
           </article>
         ))}
       </div>
-
-      <div className="mb-6 mt-14 flex items-center gap-4">
-        <h3 className="text-lg font-medium">More engineering work</h3>
-        <span className="h-px flex-1 bg-border" aria-hidden="true" />
-      </div>
-      <div className="grid gap-6 md:grid-cols-2">
-        {more.map((project, index) => (
-          <article key={project.title} className="flex flex-col rounded-2xl border border-border bg-card/40 p-6">
-            <p className="mb-5 font-mono text-xs text-muted-foreground">0{index + featured.length + 1} / SOURCE AVAILABLE</p>
-            <p className="mb-2 text-xs uppercase tracking-wider text-primary">{project.category}</p>
-            <h4 className="text-xl font-semibold tracking-tight">{project.title}</h4>
-            <p className="mb-5 mt-3 text-sm leading-relaxed text-foreground/90">{project.summary}</p>
-            <div className="mb-6 space-y-3">
-              {project.details.map((detail) => <p key={detail} className="text-sm leading-relaxed text-muted-foreground">{detail}</p>)}
-            </div>
-            <ProjectStack tech={project.tech} />
-            <ProjectLinks project={project} />
-          </article>
-        ))}
-      </div>
+      <details className="mt-8 border-t border-border pt-4">
+        <summary className="w-fit cursor-pointer py-2 text-sm text-muted-foreground transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-primary">More work <span className="ml-2 font-mono text-[10px]">03</span></summary>
+        <div className="mt-3 grid gap-x-6 sm:grid-cols-3">
+          {OTHER_PROJECTS.map(project => (
+            <a key={project.title} href={project.source} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-3 border-t border-border py-4 hover:text-primary">
+              <span><span className="block text-sm">{project.title}</span><span className="mt-1 block text-xs text-muted-foreground">{project.category}</span></span>
+              <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          ))}
+        </div>
+      </details>
     </div>
   );
 }
